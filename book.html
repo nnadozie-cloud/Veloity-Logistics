@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book a Shipment — Velocity Global Logistics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --ink: #0D0F14;
+            --paper: #F5F3EE;
+            --white: #FFFFFF;
+            --gold: #C8973A;
+            --gold-lt: #E2B96A;
+            --steel: #1E2330;
+            --slate: #4A5060;
+            --rule: rgba(255, 255, 255, 0.09);
+            --sans: 'DM Sans', sans-serif;
+            --serif: 'DM Serif Display', serif;
+            --mono: 'DM Mono', monospace;
+            --green: #1a6e2e;
+            --green-lt: #22c55e;
+            --error: #e85555;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--ink);
+            color: var(--white);
+            font-family: var(--sans);
+            min-height: 100vh;
+        }
+
+        /* NAV */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 56px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(13, 15, 20, 0.95);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--rule);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .logo-mark {
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            color: var(--white);
+        }
+
+        .logo-mark em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .logo-tag {
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            color: var(--slate);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .back-link {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            color: var(--slate);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--white);
+        }
+
+        /* PAGE LAYOUT */
+        .page-wrap {
+            display: grid;
+            grid-template-columns: 1fr 480px;
+            gap: 0;
+            min-height: calc(100vh - 73px);
+        }
+
+        /* LEFT SIDEBAR */
+        .page-sidebar {
+            background: var(--steel);
+            border-right: 1px solid var(--rule);
+            padding: 56px 48px;
+            position: sticky;
+            top: 73px;
+            height: calc(100vh - 73px);
+            overflow-y: auto;
+        }
+
+        .sidebar-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .sidebar-eyebrow-line {
+            width: 24px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .sidebar-eyebrow span {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .sidebar-title {
+            font-family: var(--serif);
+            font-size: 2rem;
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .sidebar-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .sidebar-desc {
+            color: var(--slate);
+            font-size: 0.875rem;
+            line-height: 1.75;
+            margin-bottom: 40px;
+        }
+
+        /* PROGRESS STEPS */
+        .progress-steps {
+            margin-bottom: 48px;
+        }
+
+        .progress-step {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .progress-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .progress-step-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .progress-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--rule);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            color: var(--slate);
+            flex-shrink: 0;
+        }
+
+        .progress-num.active {
+            background: var(--gold);
+            color: var(--ink);
+            border-color: var(--gold);
+            font-weight: 600;
+        }
+
+        .progress-num.done {
+            background: var(--green);
+            border-color: var(--green);
+            color: var(--white);
+        }
+
+        .progress-line {
+            width: 1px;
+            height: 28px;
+            background: var(--rule);
+            margin-top: 4px;
+        }
+
+        .progress-step-text {
+            padding-top: 4px;
+        }
+
+        .progress-step-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .progress-step-sub {
+            font-size: 0.75rem;
+            color: var(--slate);
+        }
+
+        /* TRUST BADGES */
+        .trust-badges {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .trust-icon {
+            font-size: 1rem;
+        }
+
+        .trust-text {
+            font-size: 0.78rem;
+            color: var(--slate);
+        }
+
+        /* MAIN FORM AREA */
+        .form-area {
+            padding: 56px 48px;
+            background: var(--ink);
+        }
+
+        /* FORM SECTIONS */
+        .form-section {
+            margin-bottom: 44px;
+        }
+
+        .form-section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .form-section-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(200, 151, 58, 0.15);
+            border: 1px solid rgba(200, 151, 58, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            color: var(--gold);
+        }
+
+        .form-section-title {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        /* INPUTS */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 16px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--slate);
+            letter-spacing: 0.04em;
+        }
+
+        input,
+        select,
+        textarea {
+            background: var(--steel);
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            color: var(--white);
+            font-family: var(--sans);
+            font-size: 0.9rem;
+            padding: 13px 16px;
+            width: 100%;
+            transition: border-color 0.2s, background 0.2s;
+            outline: none;
+            appearance: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--gold);
+            background: #242939;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #333a4d;
+        }
+
+        select option {
+            background: #1E2330;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* SHIPPING TIER CARDS */
+        .tier-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .tier-card {
+            background: var(--steel);
+            border: 1px solid var(--rule);
+            border-radius: 8px;
+            padding: 18px 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .tier-card:hover {
+            border-color: rgba(200, 151, 58, 0.4);
+        }
+
+        .tier-card.selected {
+            border-color: var(--gold);
+            background: rgba(200, 151, 58, 0.07);
+        }
+
+        .tier-card input[type="radio"] {
+            display: none;
+        }
+
+        .tier-name {
+            font-family: var(--serif);
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .tier-desc {
+            font-size: 0.75rem;
+            color: var(--slate);
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .tier-price {
+            font-family: var(--mono);
+            font-size: 0.9rem;
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        .tier-check {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1px solid var(--rule);
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            transition: all 0.2s;
+        }
+
+        .tier-card.selected .tier-check {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--ink);
+        }
+
+        /* SUMMARY BAR */
+        .summary-bar {
+            background: var(--steel);
+            border: 1px solid var(--rule);
+            border-radius: 8px;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 36px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .summary-label {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--slate);
+            margin-bottom: 4px;
+        }
+
+        .summary-amount {
+            font-family: var(--serif);
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: var(--white);
+        }
+
+        .summary-amount span {
+            color: var(--gold);
+        }
+
+        /* SUBMIT */
+        .submit-btn {
+            background: var(--gold);
+            color: var(--ink);
+            border: none;
+            border-radius: 6px;
+            padding: 16px 40px;
+            font-family: var(--sans);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            letter-spacing: 0.02em;
+        }
+
+        .submit-btn:hover {
+            background: var(--gold-lt);
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            background: var(--slate);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* MODAL OVERLAY */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            z-index: 300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* MODAL */
+        .modal {
+            background: var(--steel);
+            border: 1px solid var(--rule);
+            border-radius: 14px;
+            padding: 44px;
+            width: 100%;
+            max-width: 500px;
+            transform: translateY(28px);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.open .modal {
+            transform: translateY(0);
+        }
+
+        .modal-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .modal-eyebrow-line {
+            width: 20px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .modal-eyebrow span {
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .modal-title {
+            font-family: var(--serif);
+            font-size: 1.6rem;
+            font-weight: 400;
+            margin-bottom: 6px;
+        }
+
+        .modal-sub {
+            font-size: 0.85rem;
+            color: var(--slate);
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        /* BANK BOX */
+        .bank-box {
+            background: var(--ink);
+            border: 1px solid var(--rule);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .bank-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .bank-row:last-child {
+            border-bottom: none;
+        }
+
+        .bank-key {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--slate);
+        }
+
+        .bank-value {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .bank-account {
+            font-family: var(--mono);
+            font-size: 1.3rem;
+            color: var(--gold);
+            letter-spacing: 0.08em;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid var(--rule);
+            color: var(--slate);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* AMOUNT DUE */
+        .amount-due {
+            background: rgba(200, 151, 58, 0.08);
+            border: 1px solid rgba(200, 151, 58, 0.2);
+            border-radius: 8px;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .amount-due-label {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--slate);
+        }
+
+        .amount-due-value {
+            font-family: var(--serif);
+            font-size: 2rem;
+            color: var(--gold);
+        }
+
+        /* MODAL BUTTONS */
+        .modal-btn-primary {
+            width: 100%;
+            background: var(--green);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            padding: 15px;
+            font-family: var(--sans);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-bottom: 10px;
+        }
+
+        .modal-btn-primary:hover {
+            background: #155524;
+        }
+
+        .modal-btn-secondary {
+            width: 100%;
+            background: transparent;
+            color: var(--slate);
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            padding: 13px;
+            font-family: var(--sans);
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .modal-btn-secondary:hover {
+            border-color: var(--slate);
+            color: var(--white);
+        }
+
+        /* SUCCESS */
+        .success-wrap {
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .tracking-display {
+            background: var(--ink);
+            border: 1px solid rgba(200, 151, 58, 0.4);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin: 24px 0;
+            text-align: center;
+        }
+
+        .tracking-display-label {
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--slate);
+            margin-bottom: 8px;
+        }
+
+        .tracking-display-id {
+            font-family: var(--mono);
+            font-size: 1.8rem;
+            color: var(--gold);
+            letter-spacing: 0.12em;
+            font-weight: 500;
+        }
+
+        .success-note {
+            font-size: 0.82rem;
+            color: var(--slate);
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 900px) {
+            nav {
+                padding: 18px 20px;
+            }
+
+            .page-wrap {
+                grid-template-columns: 1fr;
+            }
+
+            .page-sidebar {
+                position: static;
+                height: auto;
+                padding: 40px 24px;
+                border-right: none;
+                border-bottom: 1px solid var(--rule);
+            }
+
+            .form-area {
+                padding: 40px 24px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .tier-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal {
+                padding: 28px 20px;
+            }
+
+            .summary-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <span class="logo-mark">Velocity<em>.</em></span>
+            <span class="logo-tag">Global</span>
+        </a>
+        <a href="index.html" class="back-link">← Back to home</a>
+    </nav>
+
+    <div class="page-wrap">
+
+        <!-- SIDEBAR -->
+        <div class="page-sidebar">
+            <div class="sidebar-eyebrow">
+                <div class="sidebar-eyebrow-line"></div>
+                <span>New shipment</span>
+            </div>
+            <h1 class="sidebar-title">Book your<br><em>shipment</em></h1>
+            <p class="sidebar-desc">Fill in sender, recipient, and package details. Payment instructions appear after
+                submission — no account required.</p>
+
+            <div class="progress-steps">
+                <div class="progress-step">
+                    <div class="progress-step-left">
+                        <div class="progress-num active">1</div>
+                        <div class="progress-line"></div>
+                    </div>
+                    <div class="progress-step-text">
+                        <div class="progress-step-label">Shipment details</div>
+                        <div class="progress-step-sub">Sender, recipient & package</div>
+                    </div>
+                </div>
+                <div class="progress-step">
+                    <div class="progress-step-left">
+                        <div class="progress-num">2</div>
+                        <div class="progress-line"></div>
+                    </div>
+                    <div class="progress-step-text">
+                        <div class="progress-step-label">Payment</div>
+                        <div class="progress-step-sub">Bank transfer confirmation</div>
+                    </div>
+                </div>
+                <div class="progress-step">
+                    <div class="progress-step-left">
+                        <div class="progress-num">3</div>
+                    </div>
+                    <div class="progress-step-text">
+                        <div class="progress-step-label">Tracking ID issued</div>
+                        <div class="progress-step-sub">Track your shipment live</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trust-badges">
+                <div class="trust-item">
+                    <span class="trust-icon">🔒</span>
+                    <span class="trust-text">Secure booking — no account needed</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon">📡</span>
+                    <span class="trust-text">Real-time tracking issued instantly</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon">🌍</span>
+                    <span class="trust-text">Deliveries to 120+ countries</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon">💬</span>
+                    <span class="trust-text">24/7 support via phone & email</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- FORM -->
+        <div class="form-area">
+
+            <!-- SENDER -->
+            <div class="form-section">
+                <div class="form-section-header">
+                    <div class="form-section-num">1</div>
+                    <div class="form-section-title">Sender information</div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full name *</label>
+                        <input type="text" id="senderName" placeholder="John Adeyemi" />
+                    </div>
+                    <div class="form-group">
+                        <label>Phone number *</label>
+                        <input type="tel" id="senderPhone" placeholder="+234 801 234 5678" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email address</label>
+                    <input type="email" id="senderEmail" placeholder="john@example.com" />
+                </div>
+                <div class="form-group">
+                    <label>Pickup address *</label>
+                    <input type="text" id="pickupAddress" placeholder="23 Allen Avenue, Ikeja, Lagos, Nigeria" />
+                </div>
+                <div class="form-group">
+                    <label>Country of origin *</label>
+                    <select id="originCountry">
+                        <option value="">Select country</option>
+                        <option>Nigeria</option>
+                        <option>Ghana</option>
+                        <option>Kenya</option>
+                        <option>South Africa</option>
+                        <option>United Kingdom</option>
+                        <option>United States</option>
+                        <option>United Arab Emirates</option>
+                        <option>China</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- RECIPIENT -->
+            <div class="form-section">
+                <div class="form-section-header">
+                    <div class="form-section-num">2</div>
+                    <div class="form-section-title">Recipient information</div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full name *</label>
+                        <input type="text" id="recipientName" placeholder="Jane Smith" />
+                    </div>
+                    <div class="form-group">
+                        <label>Phone number *</label>
+                        <input type="tel" id="recipientPhone" placeholder="+44 7700 900123" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Delivery address *</label>
+                    <input type="text" id="deliveryAddress" placeholder="15 Oxford Street, London, W1D 2HB, UK" />
+                </div>
+                <div class="form-group">
+                    <label>Destination country *</label>
+                    <select id="destCountry">
+                        <option value="">Select country</option>
+                        <option>Nigeria</option>
+                        <option>Ghana</option>
+                        <option>Kenya</option>
+                        <option>South Africa</option>
+                        <option>United Kingdom</option>
+                        <option>United States</option>
+                        <option>United Arab Emirates</option>
+                        <option>Germany</option>
+                        <option>France</option>
+                        <option>China</option>
+                        <option>Singapore</option>
+                        <option>India</option>
+                        <option>Canada</option>
+                        <option>Australia</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- PACKAGE -->
+            <div class="form-section">
+                <div class="form-section-header">
+                    <div class="form-section-num">3</div>
+                    <div class="form-section-title">Package details</div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Package type *</label>
+                        <select id="packageType">
+                            <option value="">Select type</option>
+                            <option>Documents</option>
+                            <option>Electronics</option>
+                            <option>Clothing & Textiles</option>
+                            <option>Food / Perishables</option>
+                            <option>Pharmaceuticals</option>
+                            <option>Industrial Equipment</option>
+                            <option>Furniture</option>
+                            <option>Personal Effects</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Estimated weight (kg)</label>
+                        <input type="number" id="weight" placeholder="e.g. 5" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Special handling notes</label>
+                    <textarea id="notes"
+                        placeholder="Fragile — handle with care. Do not stack. Temperature sensitive..."></textarea>
+                </div>
+            </div>
+
+            <!-- SHIPPING TIER -->
+            <div class="form-section">
+                <div class="form-section-header">
+                    <div class="form-section-num">4</div>
+                    <div class="form-section-title">Shipping tier</div>
+                </div>
+                <div class="tier-grid">
+                    <label class="tier-card" onclick="selectTier(this, 'Express Air', 85000)">
+                        <input type="radio" name="tier" value="Express Air" />
+                        <div class="tier-check">✓</div>
+                        <div class="tier-name">Express Air</div>
+                        <div class="tier-desc">1–3 business days. Priority handling & clearance.</div>
+                        <div class="tier-price">From ₦85,000</div>
+                    </label>
+                    <label class="tier-card" onclick="selectTier(this, 'Standard Air', 45000)">
+                        <input type="radio" name="tier" value="Standard Air" />
+                        <div class="tier-check">✓</div>
+                        <div class="tier-name">Standard Air</div>
+                        <div class="tier-desc">5–7 business days. Economy air freight.</div>
+                        <div class="tier-price">From ₦45,000</div>
+                    </label>
+                    <label class="tier-card" onclick="selectTier(this, 'Ocean Freight', 28000)">
+                        <input type="radio" name="tier" value="Ocean Freight" />
+                        <div class="tier-check">✓</div>
+                        <div class="tier-name">Ocean Freight</div>
+                        <div class="tier-desc">15–30 days. Best value for large volumes.</div>
+                        <div class="tier-price">From ₦28,000</div>
+                    </label>
+                    <label class="tier-card" onclick="selectTier(this, 'Domestic Courier', 6500)">
+                        <input type="radio" name="tier" value="Domestic Courier" />
+                        <div class="tier-check">✓</div>
+                        <div class="tier-name">Domestic Courier</div>
+                        <div class="tier-desc">Same-day or next-day within West Africa.</div>
+                        <div class="tier-price">From ₦6,500</div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- SUMMARY & SUBMIT -->
+            <div class="summary-bar">
+                <div>
+                    <div class="summary-label">Estimated cost</div>
+                    <div class="summary-amount" id="summaryAmount">Select a shipping tier<span></span></div>
+                </div>
+                <button class="submit-btn" onclick="submitBooking()">Proceed to payment →</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PAYMENT MODAL -->
+    <div class="modal-overlay" id="paymentModal">
+
+        <!-- BANK DETAILS -->
+        <div class="modal" id="bankModal">
+            <div class="modal-eyebrow">
+                <div class="modal-eyebrow-line"></div>
+                <span>Payment instructions</span>
+            </div>
+            <div class="modal-title">Transfer payment</div>
+            <p class="modal-sub">Make a bank transfer to the account below, then confirm below. Your Tracking ID will be
+                issued immediately.</p>
+
+            <div class="bank-box">
+                <div class="bank-row">
+                    <span class="bank-key">Bank</span>
+                    <span class="bank-value">Zenith Bank</span>
+                </div>
+                <div class="bank-row">
+                    <span class="bank-key">Account name</span>
+                    <span class="bank-value">Velocity Global Logistics Ltd</span>
+                </div>
+                <div class="bank-row">
+                    <span class="bank-key">Account number</span>
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <span class="bank-account">2134567890</span>
+                        <button class="copy-btn" onclick="copyAccount()">Copy</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="amount-due">
+                <div>
+                    <div class="amount-due-label">Amount due</div>
+                    <div class="amount-due-value" id="modalAmount">—</div>
+                </div>
+                <div style="font-size:0.75rem; color:var(--slate); text-align:right; max-width:140px; line-height:1.5;">
+                    Transfer exact amount to avoid delays</div>
+            </div>
+
+            <button class="modal-btn-primary" id="confirmBtn" onclick="confirmPayment()">✓ I've sent the
+                payment</button>
+            <button class="modal-btn-secondary" onclick="closeModal()">Cancel — go back</button>
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="modal" id="successModal" style="display:none;">
+            <div class="success-wrap">
+                <span class="success-icon">🎉</span>
+                <div class="modal-title">Payment notified!</div>
+                <div class="tracking-display">
+                    <div class="tracking-display-label">Your tracking ID</div>
+                    <div class="tracking-display-id" id="trackingIdDisplay">—</div>
+                </div>
+                <p class="success-note">Our operations team has been notified and will verify your payment shortly. Once
+                    confirmed, your shipment will be picked up and you can track its progress in real time.</p>
+                <button class="modal-btn-primary" onclick="goToTrack()">Track my shipment →</button>
+                <button class="modal-btn-secondary" onclick="goHome()">Back to home</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const SUPABASE_URL = 'https://eyaogypanruvkojkpswl.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV5YW9neXBhbnJ1dmtvamtwc3dsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MjIxNjksImV4cCI6MjA5NzI5ODE2OX0.se1m8JUaM_2rt8ZCzqAJMCNvnRyZlwK5Ty3mzTygH60';
+
+        let currentPrice = 0;
+        let currentTier = '';
+        let currentTrackingId = '';
+
+        function selectTier(card, tier, price) {
+            document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            currentPrice = price;
+            currentTier = tier;
+            document.getElementById('summaryAmount').innerHTML = `₦${price.toLocaleString()}`;
+        }
+
+        function generateTrackingId() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let id = 'VGL-';
+            for (let i = 0; i < 8; i++) id += chars[Math.floor(Math.random() * chars.length)];
+            return id;
+        }
+
+        function submitBooking() {
+            const required = [
+                ['senderName', 'Sender full name'],
+                ['senderPhone', 'Sender phone number'],
+                ['pickupAddress', 'Pickup address'],
+                ['originCountry', 'Country of origin'],
+                ['recipientName', 'Recipient full name'],
+                ['recipientPhone', 'Recipient phone number'],
+                ['deliveryAddress', 'Delivery address'],
+                ['destCountry', 'Destination country'],
+                ['packageType', 'Package type'],
+            ];
+
+            for (const [id, label] of required) {
+                if (!document.getElementById(id).value.trim()) {
+                    alert(`Please fill in: ${label}`);
+                    document.getElementById(id).focus();
+                    return;
+                }
+            }
+
+            if (!currentPrice) {
+                alert('Please select a shipping tier.');
+                return;
+            }
+
+            document.getElementById('modalAmount').textContent = `₦${currentPrice.toLocaleString()}`;
+            document.getElementById('paymentModal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('paymentModal').classList.remove('open');
+        }
+
+        function copyAccount() {
+            navigator.clipboard.writeText('2134567890').then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = 'Copied!';
+                btn.style.color = 'var(--gold)';
+                btn.style.borderColor = 'var(--gold)';
+                setTimeout(() => {
+                    btn.textContent = 'Copy';
+                    btn.style.color = '';
+                    btn.style.borderColor = '';
+                }, 2000);
+            });
+        }
+
+        async function confirmPayment() {
+            const trackingId = generateTrackingId();
+            currentTrackingId = trackingId;
+
+            const btn = document.getElementById('confirmBtn');
+            btn.textContent = 'Saving...';
+            btn.disabled = true;
+
+            const booking = {
+                id: trackingId,
+                sender_name: document.getElementById('senderName').value.trim(),
+                sender_phone: document.getElementById('senderPhone').value.trim(),
+                pickup_address: document.getElementById('pickupAddress').value.trim(),
+                recipient_name: document.getElementById('recipientName').value.trim(),
+                recipient_phone: document.getElementById('recipientPhone').value.trim(),
+                delivery_address: document.getElementById('deliveryAddress').value.trim(),
+                package_type: document.getElementById('packageType').value,
+                delivery_type: currentTier,
+                notes: document.getElementById('notes').value.trim(),
+                amount: currentPrice,
+                status: 'Payment Pending',
+                payment_status: 'pending',
+                tracking_history: [
+                    {
+                        status: 'Shipment booked',
+                        time: new Date().toISOString(),
+                        note: `Booking received from ${document.getElementById('originCountry').value} to ${document.getElementById('destCountry').value}. Awaiting payment confirmation.`
+                    }
+                ]
+            };
+
+            try {
+                const res = await fetch(`${SUPABASE_URL}/rest/v1/bookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': SUPABASE_KEY,
+                        'Authorization': `Bearer ${SUPABASE_KEY}`,
+                        'Prefer': 'return=minimal'
+                    },
+                    body: JSON.stringify(booking)
+                });
+
+                if (!res.ok) throw new Error(await res.text());
+
+                document.getElementById('bankModal').style.display = 'none';
+                document.getElementById('successModal').style.display = 'block';
+                document.getElementById('trackingIdDisplay').textContent = trackingId;
+
+            } catch (err) {
+                console.error(err);
+                alert('Something went wrong. Please try again.');
+                btn.textContent = '✓ I\'ve sent the payment';
+                btn.disabled = false;
+            }
+        }
+
+        function goToTrack() {
+            window.location.href = `track.html?id=${currentTrackingId}`;
+        }
+
+        function goHome() {
+            window.location.href = 'index.html';
+        }
+    </script>
+
+</body>
+
+</html>

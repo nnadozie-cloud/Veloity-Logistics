@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Portal — Velocity Global Logistics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --ink: #0D0F14;
+            --white: #FFFFFF;
+            --gold: #C8973A;
+            --gold-lt: #E2B96A;
+            --steel: #1E2330;
+            --slate: #4A5060;
+            --rule: rgba(255, 255, 255, 0.09);
+            --sans: 'DM Sans', sans-serif;
+            --serif: 'DM Serif Display', serif;
+            --mono: 'DM Mono', monospace;
+            --green: #1a6e2e;
+            --green-lt: #22c55e;
+            --blue: #60a5fa;
+            --red: #e85555;
+            --orange: #E8500A;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--ink);
+            color: var(--white);
+            font-family: var(--sans);
+            min-height: 100vh;
+        }
+
+        /* ── LOGIN ── */
+        .login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: var(--ink);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-screen::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(200, 151, 58, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .login-box {
+            background: var(--steel);
+            border: 1px solid var(--rule);
+            border-radius: 16px;
+            padding: 52px 44px;
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-logo {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .logo-mark {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        .logo-mark em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .logo-tag {
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            color: var(--slate);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .login-subtitle {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 36px;
+        }
+
+        .login-label {
+            font-size: 0.75rem;
+            color: var(--slate);
+            letter-spacing: 0.04em;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .login-input {
+            width: 100%;
+            background: var(--ink);
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            color: var(--white);
+            font-family: var(--mono);
+            font-size: 0.95rem;
+            padding: 14px 16px;
+            outline: none;
+            margin-bottom: 14px;
+            transition: border-color 0.2s;
+            letter-spacing: 0.06em;
+        }
+
+        .login-input:focus {
+            border-color: var(--gold);
+        }
+
+        .login-input::placeholder {
+            letter-spacing: normal;
+            color: var(--slate);
+            font-size: 0.8rem;
+        }
+
+        .login-btn {
+            width: 100%;
+            background: var(--gold);
+            color: var(--ink);
+            border: none;
+            border-radius: 6px;
+            padding: 14px;
+            font-family: var(--sans);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            letter-spacing: 0.02em;
+        }
+
+        .login-btn:hover {
+            background: var(--gold-lt);
+        }
+
+        .login-error {
+            color: var(--red);
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            margin-top: 10px;
+            display: none;
+            letter-spacing: 0.04em;
+        }
+
+        /* ── DASHBOARD ── */
+        .dashboard {
+            display: none;
+        }
+
+        /* NAV */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(13, 15, 20, 0.95);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .admin-pill {
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid rgba(200, 151, 58, 0.4);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        .refresh-btn {
+            background: transparent;
+            border: 1px solid var(--rule);
+            color: var(--slate);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .refresh-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid var(--rule);
+            color: var(--slate);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-family: var(--sans);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        /* MAIN */
+        .main {
+            padding: 40px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 36px;
+        }
+
+        .page-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .eyebrow-line {
+            width: 20px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .eyebrow-text {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .page-title {
+            font-family: var(--serif);
+            font-size: 2rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        .page-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .page-sub {
+            color: var(--slate);
+            font-size: 0.85rem;
+            margin-top: 6px;
+            font-family: var(--mono);
+        }
+
+        /* STATS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--rule);
+            border: 1px solid var(--rule);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--steel);
+            padding: 28px 24px;
+        }
+
+        .stat-label {
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--slate);
+            margin-bottom: 12px;
+        }
+
+        .stat-num {
+            font-family: var(--serif);
+            font-size: 2.4rem;
+            font-weight: 400;
+            line-height: 1;
+            color: var(--white);
+        }
+
+        .stat-num.gold {
+            color: var(--gold);
+        }
+
+        .stat-num.blue {
+            color: var(--blue);
+        }
+
+        .stat-num.green {
+            color: var(--green-lt);
+        }
+
+        /* FILTER TABS */
+        .tabs-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            background: transparent;
+            border: 1px solid var(--rule);
+            color: var(--slate);
+            padding: 8px 18px;
+            border-radius: 4px;
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+
+        .tab:hover {
+            border-color: var(--slate);
+            color: var(--white);
+        }
+
+        .tab.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        /* TABLE WRAP */
+        .table-wrap {
+            background: var(--steel);
+            border: 1px solid var(--rule);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        th {
+            text-align: left;
+            padding: 14px 20px;
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--slate);
+            font-weight: 400;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        td {
+            padding: 18px 20px;
+            font-size: 0.875rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.015);
+        }
+
+        .tid {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            color: var(--gold);
+            letter-spacing: 0.06em;
+        }
+
+        .td-sub {
+            font-size: 0.75rem;
+            color: var(--slate);
+            margin-top: 3px;
+            font-family: var(--mono);
+        }
+
+        .amount-val {
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* BADGES */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .badge-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+        }
+
+        .b-pending {
+            background: rgba(232, 80, 10, 0.12);
+            color: var(--orange);
+        }
+
+        .b-pending .badge-dot {
+            background: var(--orange);
+        }
+
+        .b-confirmed {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--green-lt);
+        }
+
+        .b-confirmed .badge-dot {
+            background: var(--green-lt);
+        }
+
+        .b-transit {
+            background: rgba(96, 165, 250, 0.1);
+            color: var(--blue);
+        }
+
+        .b-transit .badge-dot {
+            background: var(--blue);
+        }
+
+        .b-pickup {
+            background: rgba(192, 132, 252, 0.1);
+            color: #c084fc;
+        }
+
+        .b-pickup .badge-dot {
+            background: #c084fc;
+        }
+
+        .b-delivered {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--green-lt);
+        }
+
+        .b-delivered .badge-dot {
+            background: var(--green-lt);
+        }
+
+        /* ACTION BUTTONS */
+        .action-group {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-approve {
+            background: var(--green);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            padding: 7px 14px;
+            font-family: var(--sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-approve:hover {
+            background: #155524;
+        }
+
+        .btn-details {
+            background: transparent;
+            color: var(--slate);
+            border: 1px solid var(--rule);
+            border-radius: 4px;
+            padding: 7px 14px;
+            font-family: var(--sans);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-details:hover {
+            border-color: var(--white);
+            color: var(--white);
+        }
+
+        .btn-delete {
+            background: transparent;
+            color: var(--slate);
+            border: 1px solid var(--rule);
+            border-radius: 4px;
+            padding: 7px 10px;
+            font-family: var(--sans);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-delete:hover {
+            border-color: var(--red);
+            color: var(--red);
+            background: rgba(232, 85, 85, 0.05);
+        }
+
+        /* EMPTY */
+        .table-empty {
+            text-align: center;
+            padding: 64px 24px;
+            color: var(--slate);
+        }
+
+        .table-empty-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .table-empty p {
+            font-size: 0.85rem;
+        }
+
+        /* MOBILE ORDER CARDS */
+        .order-card {
+            background: var(--ink);
+            border: 1px solid var(--rule);
+            border-radius: 8px;
+            padding: 18px;
+        }
+
+        .order-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            gap: 10px;
+        }
+
+        .order-card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .oc-label {
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--slate);
+            margin-bottom: 3px;
+        }
+
+        .oc-value {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .order-card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .order-card-actions button {
+            width: 100%;
+            padding: 11px 14px;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        /* DETAIL MODAL */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: var(--steel);
+            border: 1px solid var(--rule);
+            border-radius: 14px;
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(24px);
+            transition: transform 0.25s;
+        }
+
+        .modal-overlay.open .modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 32px;
+        }
+
+        .modal-tid {
+            font-family: var(--mono);
+            font-size: 1.2rem;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: 1px solid var(--rule);
+            color: var(--slate);
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .modal-close:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .modal-section {
+            margin-bottom: 28px;
+        }
+
+        .modal-section-title {
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .modal-full {
+            grid-column: 1 / -1;
+        }
+
+        .modal-field-key {
+            font-size: 0.72rem;
+            color: var(--slate);
+            margin-bottom: 4px;
+        }
+
+        .modal-field-value {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* UPDATE FORM */
+        .update-section {
+            margin-top: 8px;
+        }
+
+        .update-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .update-full {
+            grid-column: 1 / -1;
+        }
+
+        .update-label {
+            font-size: 0.72rem;
+            color: var(--slate);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .update-input,
+        .update-select {
+            width: 100%;
+            background: var(--ink);
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            color: var(--white);
+            font-family: var(--sans);
+            font-size: 0.85rem;
+            padding: 11px 14px;
+            outline: none;
+            transition: border-color 0.2s;
+            appearance: none;
+        }
+
+        .update-input:focus,
+        .update-select:focus {
+            border-color: var(--gold);
+        }
+
+        .update-input::placeholder {
+            color: var(--slate);
+        }
+
+        .update-select option {
+            background: var(--steel);
+        }
+
+        .btn-update {
+            width: 100%;
+            background: var(--gold);
+            color: var(--ink);
+            border: none;
+            border-radius: 6px;
+            padding: 13px;
+            font-family: var(--sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 4px;
+        }
+
+        .btn-update:hover {
+            background: var(--gold-lt);
+        }
+
+        /* DELETE CONFIRM */
+        .confirm-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+
+        .confirm-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .confirm-box {
+            background: var(--steel);
+            border: 1px solid rgba(232, 85, 85, 0.3);
+            border-radius: 14px;
+            padding: 44px 36px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .confirm-icon {
+            font-size: 2.4rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .confirm-title {
+            font-family: var(--serif);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .confirm-sub {
+            color: var(--slate);
+            font-size: 0.85rem;
+            line-height: 1.65;
+            margin-bottom: 32px;
+        }
+
+        .confirm-id {
+            color: var(--gold);
+            font-family: var(--mono);
+        }
+
+        .confirm-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            background: transparent;
+            color: var(--slate);
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            padding: 13px;
+            font-family: var(--sans);
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-cancel:hover {
+            border-color: var(--slate);
+            color: var(--white);
+        }
+
+        .btn-confirm-delete {
+            flex: 1;
+            background: var(--red);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            padding: 13px;
+            font-family: var(--sans);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-confirm-delete:hover {
+            background: #c44444;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--steel);
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            padding: 12px 24px;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.04em;
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        .toast.success {
+            border-color: var(--green-lt);
+            color: var(--green-lt);
+        }
+
+        .toast.error {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .toast.info {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            nav {
+                padding: 14px 16px;
+            }
+
+            .main {
+                padding: 24px 16px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1px;
+            }
+
+            .stat-card {
+                padding: 20px 16px;
+            }
+
+            .stat-num {
+                font-size: 1.8rem;
+            }
+
+            .tabs-row {
+                gap: 6px;
+            }
+
+            .tab {
+                padding: 7px 12px;
+                font-size: 0.62rem;
+            }
+
+            .table-wrap {
+                overflow-x: unset;
+            }
+
+            table {
+                min-width: unset;
+                width: 100%;
+            }
+
+            .modal {
+                padding: 24px 18px;
+            }
+
+            .modal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .update-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .confirm-box {
+                padding: 32px 20px;
+            }
+
+            .confirm-actions {
+                flex-direction: column;
+            }
+
+            .refresh-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOGIN -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-box">
+            <div class="login-logo">
+                <span class="logo-mark">Velocity<em>.</em></span>
+                <span class="logo-tag">Global</span>
+            </div>
+            <div class="login-subtitle">Operations Portal</div>
+            <label class="login-label">Access password</label>
+            <input class="login-input" type="password" id="passwordInput" placeholder="Enter your password"
+                onkeydown="if(event.key==='Enter') login()" />
+            <button class="login-btn" onclick="login()">Sign in to dashboard</button>
+            <p class="login-error" id="loginError">⚠ Incorrect password. Try again.</p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard" id="dashboard">
+
+        <nav>
+            <div class="nav-logo">
+                <span class="logo-mark">Velocity<em>.</em></span>
+                <span class="logo-tag" style="margin-left:6px;">Global</span>
+            </div>
+            <div class="nav-right">
+                <span class="admin-pill">Operations Portal</span>
+                <button class="refresh-btn" onclick="loadDashboard()">↻ Refresh</button>
+                <button class="logout-btn" onclick="logout()">Sign out</button>
+            </div>
+        </nav>
+
+        <div class="main">
+
+            <div class="page-header">
+                <div class="page-eyebrow">
+                    <div class="eyebrow-line"></div>
+                    <div class="eyebrow-text">Admin dashboard</div>
+                </div>
+                <h1 class="page-title">Shipment <em>overview</em></h1>
+                <p class="page-sub" id="lastUpdated">Loading...</p>
+            </div>
+
+            <!-- STATS -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total shipments</div>
+                    <div class="stat-num" id="statTotal">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Pending payment</div>
+                    <div class="stat-num gold" id="statPending">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">In transit</div>
+                    <div class="stat-num blue" id="statTransit">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Delivered</div>
+                    <div class="stat-num green" id="statDelivered">0</div>
+                </div>
+            </div>
+
+            <!-- TABS -->
+            <div class="tabs-row">
+                <button class="tab active" onclick="filterOrders('all', this)">All</button>
+                <button class="tab" onclick="filterOrders('pending', this)">Pending payment</button>
+                <button class="tab" onclick="filterOrders('confirmed', this)">Confirmed</button>
+                <button class="tab" onclick="filterOrders('transit', this)">In transit</button>
+                <button class="tab" onclick="filterOrders('delivered', this)">Delivered</button>
+            </div>
+
+            <!-- TABLE -->
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tracking ID</th>
+                            <th>Sender</th>
+                            <th>Destination</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTable"></tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- DETAIL MODAL -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <div
+                        style="font-family:var(--mono); font-size:0.62rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--slate); margin-bottom:6px;">
+                        Shipment</div>
+                    <div class="modal-tid" id="modalTid">—</div>
+                </div>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+
+            <div class="modal-section">
+                <div class="modal-section-title">Sender</div>
+                <div class="modal-grid">
+                    <div>
+                        <div class="modal-field-key">Name</div>
+                        <div class="modal-field-value" id="mSenderName">—</div>
+                    </div>
+                    <div>
+                        <div class="modal-field-key">Phone</div>
+                        <div class="modal-field-value" id="mSenderPhone">—</div>
+                    </div>
+                    <div class="modal-full">
+                        <div class="modal-field-key">Pickup address</div>
+                        <div class="modal-field-value" id="mPickup">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <div class="modal-section-title">Recipient</div>
+                <div class="modal-grid">
+                    <div>
+                        <div class="modal-field-key">Name</div>
+                        <div class="modal-field-value" id="mRecipientName">—</div>
+                    </div>
+                    <div>
+                        <div class="modal-field-key">Phone</div>
+                        <div class="modal-field-value" id="mRecipientPhone">—</div>
+                    </div>
+                    <div class="modal-full">
+                        <div class="modal-field-key">Delivery address</div>
+                        <div class="modal-field-value" id="mDelivery">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <div class="modal-section-title">Package & booking</div>
+                <div class="modal-grid">
+                    <div>
+                        <div class="modal-field-key">Package type</div>
+                        <div class="modal-field-value" id="mPackageType">—</div>
+                    </div>
+                    <div>
+                        <div class="modal-field-key">Shipping tier</div>
+                        <div class="modal-field-value" id="mDeliveryType">—</div>
+                    </div>
+                    <div>
+                        <div class="modal-field-key">Amount</div>
+                        <div class="modal-field-value" id="mAmount">—</div>
+                    </div>
+                    <div>
+                        <div class="modal-field-key">Booked on</div>
+                        <div class="modal-field-value" id="mDate">—</div>
+                    </div>
+                    <div class="modal-full">
+                        <div class="modal-field-key">Notes</div>
+                        <div class="modal-field-value" id="mNotes">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UPDATE TRACKING -->
+            <div class="update-section">
+                <div class="modal-section-title">Update tracking</div>
+                <div class="update-grid">
+                    <div>
+                        <label class="update-label">Status</label>
+                        <select class="update-select" id="updateStatus">
+                            <option value="Payment Confirmed">Payment Confirmed</option>
+                            <option value="Picked Up">Picked Up</option>
+                            <option value="In Transit">In Transit</option>
+                            <option value="Out for Delivery">Out for Delivery</option>
+                            <option value="Delivered">Delivered</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="update-label">Assigned handler / rider</label>
+                        <input class="update-input" type="text" id="updateRider" placeholder="e.g. Emeka Okafor" />
+                    </div>
+                    <div>
+                        <label class="update-label">Current location</label>
+                        <input class="update-input" type="text" id="updateLocation"
+                            placeholder="e.g. Dubai International Airport" />
+                    </div>
+                    <div>
+                        <label class="update-label">Estimated arrival</label>
+                        <input class="update-input" type="text" id="updateETA" placeholder="e.g. Wed 25 Jun, 3PM" />
+                    </div>
+                    <div class="update-full">
+                        <label class="update-label">Update note (shown to customer)</label>
+                        <input class="update-input" type="text" id="updateNote"
+                            placeholder="e.g. Package cleared customs at Heathrow, out for delivery" />
+                    </div>
+                </div>
+                <button class="btn-update" onclick="saveUpdate()">Save tracking update</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- DELETE CONFIRM -->
+    <div class="confirm-overlay" id="confirmModal">
+        <div class="confirm-box">
+            <span class="confirm-icon">🗑</span>
+            <div class="confirm-title">Delete shipment?</div>
+            <p class="confirm-sub">You're about to permanently delete shipment <span class="confirm-id"
+                    id="confirmId">—</span>. This action cannot be undone.</p>
+            <div class="confirm-actions">
+                <button class="btn-cancel" onclick="closeConfirm()">Cancel</button>
+                <button class="btn-confirm-delete" onclick="confirmDelete()">Yes, delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const SUPABASE_URL = 'https://eyaogypanruvkojkpswl.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV5YW9neXBhbnJ1dmtvamtwc3dsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MjIxNjksImV4cCI6MjA5NzI5ODE2OX0.se1m8JUaM_2rt8ZCzqAJMCNvnRyZlwK5Ty3mzTygH60';
+        const ADMIN_PASSWORD = 'admin123';
+
+        let allBookings = [];
+        let selectedOrderId = null;
+        let orderToDelete = null;
+
+        /* ── AUTH ── */
+        function login() {
+            if (document.getElementById('passwordInput').value === ADMIN_PASSWORD) {
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                loadDashboard();
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+            }
+        }
+
+        function logout() {
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('loginError').style.display = 'none';
+        }
+
+        /* ── LOAD ── */
+        async function loadDashboard() {
+            document.getElementById('lastUpdated').textContent = 'Fetching shipments...';
+            try {
+                const res = await fetch(`${SUPABASE_URL}/rest/v1/bookings?order=created_at.desc`, {
+                    headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+                });
+                allBookings = await res.json();
+
+                document.getElementById('statTotal').textContent = allBookings.length;
+                document.getElementById('statPending').textContent = allBookings.filter(b => b.payment_status === 'pending').length;
+                document.getElementById('statTransit').textContent = allBookings.filter(b => ['In Transit', 'Picked Up', 'Out for Delivery'].includes(b.status)).length;
+                document.getElementById('statDelivered').textContent = allBookings.filter(b => b.status === 'Delivered').length;
+                document.getElementById('lastUpdated').textContent = `Last updated: ${new Date().toLocaleTimeString('en-GB')}`;
+
+                renderTable(allBookings);
+            } catch (err) {
+                document.getElementById('lastUpdated').textContent = 'Error loading data — check connection.';
+            }
+        }
+
+        /* ── FILTER ── */
+        function filterOrders(filter, btn) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            let filtered = allBookings;
+            if (filter === 'pending') filtered = allBookings.filter(b => b.payment_status === 'pending');
+            if (filter === 'confirmed') filtered = allBookings.filter(b => b.payment_status === 'approved' && b.status === 'Payment Confirmed');
+            if (filter === 'transit') filtered = allBookings.filter(b => ['In Transit', 'Picked Up', 'Out for Delivery'].includes(b.status));
+            if (filter === 'delivered') filtered = allBookings.filter(b => b.status === 'Delivered');
+            renderTable(filtered);
+        }
+
+        /* ── RENDER TABLE ── */
+        function renderTable(bookings) {
+            const tbody = document.getElementById('ordersTable');
+            if (!bookings.length) {
+                tbody.innerHTML = `<tr><td colspan="6"><div class="table-empty"><div class="table-empty-icon">📋</div><p>No shipments in this category.</p></div></td></tr>`;
+                return;
+            }
+
+            if (window.innerWidth <= 768) {
+                document.querySelector('thead').style.display = 'none';
+                tbody.innerHTML = bookings.map(b => `
+          <tr><td colspan="6" style="padding:10px;">
+            <div class="order-card">
+              <div class="order-card-top">
+                <div>
+                  <div class="tid">${b.id}</div>
+                  <div class="td-sub">${formatDate(b.created_at)}</div>
+                </div>
+                ${getBadge(b)}
+              </div>
+              <div class="order-card-grid">
+                <div><div class="oc-label">Sender</div><div class="oc-value">${b.sender_name}</div><div class="td-sub">${b.sender_phone}</div></div>
+                <div><div class="oc-label">Amount</div><div class="oc-value amount-val">₦${b.amount.toLocaleString()}</div></div>
+                <div style="grid-column:1/-1;"><div class="oc-label">Destination</div><div class="oc-value">${b.delivery_address}</div></div>
+              </div>
+              <div class="order-card-actions">
+                ${b.payment_status === 'pending' ? `<button class="btn-approve" onclick="approvePayment('${b.id}')">✓ Approve payment</button>` : ''}
+                <button class="btn-details" onclick="openModal('${b.id}')">View & update tracking</button>
+                <button class="btn-delete" onclick="promptDelete('${b.id}')">🗑 Delete shipment</button>
+              </div>
+            </div>
+          </td></tr>
+        `).join('');
+            } else {
+                document.querySelector('thead').style.display = '';
+                tbody.innerHTML = bookings.map(b => `
+          <tr>
+            <td><div class="tid">${b.id}</div><div class="td-sub">${formatDate(b.created_at)}</div></td>
+            <td>${b.sender_name}<div class="td-sub">${b.sender_phone}</div></td>
+            <td style="max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${b.delivery_address}</td>
+            <td><span class="amount-val">₦${b.amount.toLocaleString()}</span></td>
+            <td>${getBadge(b)}</td>
+            <td>
+              <div class="action-group">
+                ${b.payment_status === 'pending' ? `<button class="btn-approve" onclick="approvePayment('${b.id}')">✓ Approve</button>` : ''}
+                <button class="btn-details" onclick="openModal('${b.id}')">Details</button>
+                <button class="btn-delete" onclick="promptDelete('${b.id}')">🗑</button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+            }
+        }
+
+        function getBadge(b) {
+            if (b.payment_status === 'pending') return `<span class="badge b-pending"><span class="badge-dot"></span>Pending</span>`;
+            if (b.status === 'Delivered') return `<span class="badge b-delivered"><span class="badge-dot"></span>Delivered</span>`;
+            if (b.status === 'In Transit') return `<span class="badge b-transit"><span class="badge-dot"></span>In Transit</span>`;
+            if (b.status === 'Out for Delivery') return `<span class="badge b-pickup"><span class="badge-dot"></span>Out for Delivery</span>`;
+            if (b.status === 'Picked Up') return `<span class="badge b-pickup"><span class="badge-dot"></span>Picked Up</span>`;
+            return `<span class="badge b-confirmed"><span class="badge-dot"></span>Confirmed</span>`;
+        }
+
+        /* ── APPROVE ── */
+        async function approvePayment(id) {
+            const booking = allBookings.find(b => b.id === id);
+            const newHistory = [...(booking?.tracking_history || []), {
+                status: 'Payment Confirmed',
+                time: new Date().toISOString(),
+                note: 'Payment verified by operations team. Shipment is being prepared for pickup.'
+            }];
+            try {
+                const res = await fetch(`${SUPABASE_URL}/rest/v1/bookings?id=eq.${id}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Prefer': 'return=minimal' },
+                    body: JSON.stringify({ payment_status: 'approved', status: 'Payment Confirmed', tracking_history: newHistory })
+                });
+                if (!res.ok) throw new Error();
+                showToast('Payment approved', 'success');
+                loadDashboard();
+            } catch { showToast('Error approving payment', 'error'); }
+        }
+
+        /* ── MODAL ── */
+        function openModal(id) {
+            const b = allBookings.find(b => b.id === id);
+            if (!b) return;
+            selectedOrderId = id;
+
+            document.getElementById('modalTid').textContent = b.id;
+            document.getElementById('mSenderName').textContent = b.sender_name;
+            document.getElementById('mSenderPhone').textContent = b.sender_phone;
+            document.getElementById('mPickup').textContent = b.pickup_address;
+            document.getElementById('mRecipientName').textContent = b.recipient_name;
+            document.getElementById('mRecipientPhone').textContent = b.recipient_phone;
+            document.getElementById('mDelivery').textContent = b.delivery_address;
+            document.getElementById('mPackageType').textContent = b.package_type;
+            document.getElementById('mDeliveryType').textContent = b.delivery_type;
+            document.getElementById('mAmount').textContent = `₦${b.amount.toLocaleString()}`;
+            document.getElementById('mDate').textContent = formatDate(b.created_at);
+            document.getElementById('mNotes').textContent = b.notes || 'None';
+
+            document.getElementById('updateStatus').value = b.status || 'Payment Confirmed';
+            document.getElementById('updateRider').value = b.rider || '';
+            document.getElementById('updateLocation').value = b.current_location || '';
+            document.getElementById('updateETA').value = b.eta || '';
+            document.getElementById('updateNote').value = '';
+
+            document.getElementById('detailModal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').classList.remove('open');
+            selectedOrderId = null;
+        }
+
+        /* ── SAVE UPDATE ── */
+        async function saveUpdate() {
+            if (!selectedOrderId) return;
+            const newStatus = document.getElementById('updateStatus').value;
+            const rider = document.getElementById('updateRider').value.trim();
+            const location = document.getElementById('updateLocation').value.trim();
+            const eta = document.getElementById('updateETA').value.trim();
+            const note = document.getElementById('updateNote').value.trim();
+
+            const booking = allBookings.find(b => b.id === selectedOrderId);
+            const newHistory = [...(booking?.tracking_history || []), {
+                status: newStatus,
+                time: new Date().toISOString(),
+                note: note || `Status updated to: ${newStatus}`
+            }];
+
+            const updates = { status: newStatus, tracking_history: newHistory };
+            if (rider) updates.rider = rider;
+            if (location) updates.current_location = location;
+            if (eta) updates.eta = eta;
+
+            try {
+                const res = await fetch(`${SUPABASE_URL}/rest/v1/bookings?id=eq.${selectedOrderId}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Prefer': 'return=minimal' },
+                    body: JSON.stringify(updates)
+                });
+                if (!res.ok) throw new Error();
+                showToast('Tracking updated successfully', 'success');
+                closeModal();
+                loadDashboard();
+            } catch { showToast('Error saving update', 'error'); }
+        }
+
+        /* ── DELETE ── */
+        function promptDelete(id) {
+            orderToDelete = id;
+            document.getElementById('confirmId').textContent = id;
+            document.getElementById('confirmModal').classList.add('open');
+        }
+
+        function closeConfirm() {
+            document.getElementById('confirmModal').classList.remove('open');
+            orderToDelete = null;
+        }
+
+        async function confirmDelete() {
+            if (!orderToDelete) return;
+            try {
+                const res = await fetch(`${SUPABASE_URL}/rest/v1/bookings?id=eq.${orderToDelete}`, {
+                    method: 'DELETE',
+                    headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+                });
+                if (!res.ok) throw new Error();
+                closeConfirm();
+                showToast('Shipment deleted', 'error');
+                loadDashboard();
+            } catch { showToast('Error deleting shipment', 'error'); }
+        }
+
+        /* ── TOAST ── */
+        function showToast(msg, type = 'info') {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = `toast ${type} show`;
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        /* ── UTILS ── */
+        function formatDate(iso) {
+            return new Date(iso).toLocaleDateString('en-GB', {
+                day: 'numeric', month: 'short', year: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
+        }
+
+        // Re-render on resize for mobile/desktop switch
+        window.addEventListener('resize', () => renderTable(allBookings));
+    </script>
+
+</body>
+
+</html>

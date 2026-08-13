@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velocity Global Logistics — Delivering Across Borders</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --ink: #0D0F14;
+            --paper: #F5F3EE;
+            --white: #FFFFFF;
+            --gold: #C8973A;
+            --gold-lt: #E2B96A;
+            --steel: #1E2330;
+            --slate: #4A5060;
+            --rule: rgba(255, 255, 255, 0.09);
+            --rule-lt: rgba(13, 15, 20, 0.1);
+            --sans: 'DM Sans', sans-serif;
+            --serif: 'DM Serif Display', serif;
+            --mono: 'DM Mono', monospace;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--ink);
+            color: var(--white);
+            font-family: var(--sans);
+            font-size: 16px;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 56px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(13, 15, 20, 0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--rule);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .logo-mark {
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            color: var(--white);
+        }
+
+        .logo-mark em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .logo-tag {
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            color: var(--slate);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--slate);
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--white);
+        }
+
+        nav a.active {
+            color: var(--white);
+        }
+
+        .nav-cta {
+            background: var(--gold) !important;
+            color: var(--ink) !important;
+            padding: 10px 22px;
+            border-radius: 4px;
+            font-weight: 600 !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-lt) !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 120px 56px 80px;
+            position: relative;
+            overflow: hidden;
+            gap: 64px;
+        }
+
+        .hero-left {}
+
+        .hero-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 36px;
+        }
+
+        .hero-eyebrow-line {
+            width: 32px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .hero-eyebrow span {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(2.8rem, 5vw, 4.8rem);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 28px;
+            color: var(--white);
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--slate);
+            line-height: 1.8;
+            max-width: 420px;
+            margin-bottom: 44px;
+            font-weight: 300;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--ink);
+            padding: 14px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
+            transition: background 0.2s, transform 0.15s;
+            display: inline-block;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-lt);
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: border-color 0.2s;
+            display: inline-block;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--white);
+        }
+
+        /* Hero right — route map visual */
+        .hero-right {
+            background: var(--steel);
+            border: 1px solid var(--rule);
+            border-radius: 12px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .route-label {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 28px;
+        }
+
+        .route-list {
+            list-style: none;
+        }
+
+        .route-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--rule);
+            position: relative;
+        }
+
+        .route-item:last-child {
+            border-bottom: none;
+        }
+
+        .route-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+            flex-shrink: 0;
+            box-shadow: 0 0 0 3px rgba(200, 151, 58, 0.2);
+        }
+
+        .route-dot.dim {
+            background: var(--slate);
+            box-shadow: none;
+        }
+
+        .route-city {
+            font-family: var(--serif);
+            font-size: 1.05rem;
+            font-weight: 400;
+        }
+
+        .route-country {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            color: var(--slate);
+            margin-top: 2px;
+        }
+
+        .route-time {
+            margin-left: auto;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--gold);
+        }
+
+        .hero-visual-bg {
+            position: absolute;
+            bottom: -60px;
+            right: -60px;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(200, 151, 58, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(200, 151, 58, 0.1);
+            border: 1px solid rgba(200, 151, 58, 0.3);
+            border-radius: 20px;
+            padding: 6px 14px;
+            margin-bottom: 20px;
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .live-badge span {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            color: var(--gold);
+        }
+
+        /* ── TICKER ── */
+        .ticker-wrap {
+            background: var(--steel);
+            border-top: 1px solid var(--rule);
+            border-bottom: 1px solid var(--rule);
+            padding: 14px 0;
+            overflow: hidden;
+        }
+
+        .ticker {
+            display: flex;
+            gap: 64px;
+            width: max-content;
+            animation: ticker 30s linear infinite;
+        }
+
+        @keyframes ticker {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            color: var(--slate);
+            white-space: nowrap;
+        }
+
+        .ticker-item .dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+        /* ── STATS ── */
+        .stats-section {
+            padding: 80px 56px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--rule);
+            border-top: 1px solid var(--rule);
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .stat-block {
+            background: var(--ink);
+            padding: 48px 40px;
+        }
+
+        .stat-block-num {
+            font-family: var(--serif);
+            font-size: 3.2rem;
+            font-weight: 400;
+            line-height: 1;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .stat-block-num span {
+            color: var(--gold);
+        }
+
+        .stat-block-label {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--slate);
+        }
+
+        /* ── HOW IT WORKS ── */
+        .section {
+            padding: 100px 56px;
+        }
+
+        .section-header {
+            margin-bottom: 64px;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .eyebrow-line {
+            width: 28px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .eyebrow span {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .section-title {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            color: var(--white);
+            max-width: 520px;
+            line-height: 1.2;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--rule);
+            border: 1px solid var(--rule);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .process-step {
+            background: var(--steel);
+            padding: 40px 32px;
+            position: relative;
+        }
+
+        .process-step:hover {
+            background: #242939;
+        }
+
+        .step-index {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.14em;
+            color: var(--gold);
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        .step-icon {
+            font-size: 1.8rem;
+            margin-bottom: 18px;
+            display: block;
+        }
+
+        .process-step h3 {
+            font-family: var(--serif);
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .process-step p {
+            font-size: 0.85rem;
+            color: var(--slate);
+            line-height: 1.7;
+        }
+
+        /* ── SERVICES ── */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .service-card {
+            background: var(--steel);
+            border: 1px solid var(--rule);
+            border-radius: 8px;
+            padding: 36px 32px;
+            transition: border-color 0.25s, transform 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(200, 151, 58, 0.3);
+        }
+
+        .service-card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-family: var(--serif);
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+
+        .service-card p {
+            font-size: 0.85rem;
+            color: var(--slate);
+            line-height: 1.7;
+        }
+
+        .service-card-tag {
+            display: inline-block;
+            margin-top: 20px;
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid rgba(200, 151, 58, 0.3);
+            padding: 4px 10px;
+            border-radius: 3px;
+        }
+
+        /* ── COVERAGE ── */
+        .coverage-section {
+            padding: 100px 56px;
+            background: var(--steel);
+            border-top: 1px solid var(--rule);
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .coverage-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .coverage-regions {
+            list-style: none;
+            margin-top: 36px;
+        }
+
+        .region-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .region-item:first-child {
+            border-top: 1px solid var(--rule);
+        }
+
+        .region-name {
+            font-family: var(--serif);
+            font-size: 1rem;
+        }
+
+        .region-countries {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.08em;
+            color: var(--slate);
+        }
+
+        .region-count {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--gold);
+            letter-spacing: 0.06em;
+        }
+
+        .coverage-right {}
+
+        .coverage-right p {
+            color: var(--slate);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        /* ── CTA ── */
+        .cta-section {
+            padding: 120px 56px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--steel) 0%, var(--ink) 100%);
+            border-top: 1px solid var(--rule);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(200, 151, 58, 0.06) 0%, transparent 70%);
+        }
+
+        .cta-section h2 {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            color: var(--white);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .cta-section h2 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .cta-section p {
+            color: var(--slate);
+            margin-bottom: 40px;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--ink);
+            border-top: 1px solid var(--rule);
+            padding: 56px 56px 32px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 56px;
+        }
+
+        .footer-brand p {
+            color: var(--slate);
+            font-size: 0.85rem;
+            line-height: 1.7;
+            margin-top: 12px;
+            max-width: 280px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col a {
+            color: var(--slate);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--rule);
+            padding-top: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-bottom p {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.08em;
+            color: var(--slate);
+        }
+
+        /* ── MOBILE ── */
+        @media (max-width: 900px) {
+            nav {
+                padding: 18px 20px;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                gap: 0;
+                width: 100%;
+                margin-top: 14px;
+                background: var(--steel);
+                border: 1px solid var(--rule);
+                border-radius: 8px;
+                overflow: hidden;
+            }
+
+            nav ul.open {
+                display: flex;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 14px 20px;
+                border-bottom: 1px solid var(--rule);
+                color: var(--white) !important;
+            }
+
+            nav ul li:last-child a {
+                border-bottom: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger span {
+                display: block;
+                width: 24px;
+                color: var(--white);
+                font-size: 1.5rem;
+                border-radius: 2px;
+                transition: all 0.2s;
+            }
+
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 110px 24px 64px;
+                gap: 40px;
+                min-height: auto;
+            }
+
+            .hero-right {
+                display: none;
+            }
+
+            .stats-section {
+                grid-template-columns: 1fr 1fr;
+                padding: 0;
+            }
+
+            .stat-block {
+                padding: 32px 24px;
+            }
+
+            .stat-block-num {
+                font-size: 2.4rem;
+            }
+
+            .section {
+                padding: 64px 24px;
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .coverage-section {
+                padding: 64px 24px;
+            }
+
+            .coverage-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .cta-section {
+                padding: 80px 24px;
+            }
+
+            footer {
+                padding: 40px 24px 24px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-section {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <span class="logo-mark">Velocity<em>.</em></span>
+            <span class="logo-tag">Global</span>
+        </a>
+        <ul id="navMenu">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html" >About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="track.html">Track shipment</a></li>
+            <li><a href="book.html" class="nav-cta">Book now</a></li>
+        </ul>
+        <button class="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+            <span class="hamburger-icon">☰</span>
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-left">
+            <div class="hero-eyebrow">
+                <div class="hero-eyebrow-line"></div>
+                <span>International freight & courier</span>
+            </div>
+            <h1>Logistics built for a <em>borderless</em> world.</h1>
+            <p class="hero-desc">Velocity Global moves cargo across 120+ countries — by air, sea, and road. Real-time
+                tracking, guaranteed timelines, and a team that never sleeps.</p>
+            <div class="hero-actions">
+                <a href="book.html" class="btn-gold">Book a shipment</a>
+                <a href="track.html" class="btn-ghost">Track your order →</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="live-badge">
+                <div class="live-dot"></div>
+                <span>Live shipments active</span>
+            </div>
+            <div class="route-label">Active routes today</div>
+            <ul class="route-list">
+                <li class="route-item">
+                    <div class="route-dot"></div>
+                    <div>
+                        <div class="route-city">Lagos</div>
+                        <div class="route-country">Nigeria · West Africa</div>
+                    </div>
+                    <div class="route-time">Hub</div>
+                </li>
+                <li class="route-item">
+                    <div class="route-dot dim"></div>
+                    <div>
+                        <div class="route-city">London</div>
+                        <div class="route-country">United Kingdom · Europe</div>
+                    </div>
+                    <div class="route-time">6h transit</div>
+                </li>
+                <li class="route-item">
+                    <div class="route-dot dim"></div>
+                    <div>
+                        <div class="route-city">Dubai</div>
+                        <div class="route-country">UAE · Middle East</div>
+                    </div>
+                    <div class="route-time">4h transit</div>
+                </li>
+                <li class="route-item">
+                    <div class="route-dot dim"></div>
+                    <div>
+                        <div class="route-city">New York</div>
+                        <div class="route-country">USA · North America</div>
+                    </div>
+                    <div class="route-time">12h transit</div>
+                </li>
+                <li class="route-item">
+                    <div class="route-dot dim"></div>
+                    <div>
+                        <div class="route-city">Singapore</div>
+                        <div class="route-country">Singapore · Asia Pacific</div>
+                    </div>
+                    <div class="route-time">9h transit</div>
+                </li>
+            </ul>
+            <div class="hero-visual-bg"></div>
+        </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <div class="ticker-item"><span class="dot"></span> Air freight · 120+ countries</div>
+            <div class="ticker-item"><span class="dot"></span> Sea cargo · Full & LCL containers</div>
+            <div class="ticker-item"><span class="dot"></span> Same-day domestic delivery</div>
+            <div class="ticker-item"><span class="dot"></span> Real-time shipment tracking</div>
+            <div class="ticker-item"><span class="dot"></span> 24/7 customer support</div>
+            <div class="ticker-item"><span class="dot"></span> Customs clearance assistance</div>
+            <div class="ticker-item"><span class="dot"></span> Temperature-controlled cargo</div>
+            <div class="ticker-item"><span class="dot"></span> Air freight · 120+ countries</div>
+            <div class="ticker-item"><span class="dot"></span> Sea cargo · Full & LCL containers</div>
+            <div class="ticker-item"><span class="dot"></span> Same-day domestic delivery</div>
+            <div class="ticker-item"><span class="dot"></span> Real-time shipment tracking</div>
+            <div class="ticker-item"><span class="dot"></span> 24/7 customer support</div>
+            <div class="ticker-item"><span class="dot"></span> Customs clearance assistance</div>
+            <div class="ticker-item"><span class="dot"></span> Temperature-controlled cargo</div>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-section">
+        <div class="stat-block">
+            <div class="stat-block-num">120<span>+</span></div>
+            <div class="stat-block-label">Countries served</div>
+        </div>
+        <div class="stat-block">
+            <div class="stat-block-num">2.4<span>M</span></div>
+            <div class="stat-block-label">Shipments delivered</div>
+        </div>
+        <div class="stat-block">
+            <div class="stat-block-num">99<span>%</span></div>
+            <div class="stat-block-label">On-time delivery rate</div>
+        </div>
+        <div class="stat-block">
+            <div class="stat-block-num">24<span>/7</span></div>
+            <div class="stat-block-label">Support availability</div>
+        </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <section class="section">
+        <div class="section-header">
+            <div class="eyebrow">
+                <div class="eyebrow-line"></div><span>How it works</span>
+            </div>
+            <h2 class="section-title">Ship anywhere in four <em>simple steps</em></h2>
+        </div>
+        <div class="process-grid">
+            <div class="process-step">
+                <span class="step-index">01 — Book</span>
+                <span class="step-icon">📋</span>
+                <h3>Submit your shipment</h3>
+                <p>Enter pickup, destination, package details, and your preferred shipping tier. Takes under 3 minutes.
+                </p>
+            </div>
+            <div class="process-step">
+                <span class="step-index">02 — Pay</span>
+                <span class="step-icon">💳</span>
+                <h3>Transfer payment</h3>
+                <p>Our bank details appear instantly. Transfer the quoted amount and confirm payment with one click.</p>
+            </div>
+            <div class="process-step">
+                <span class="step-index">03 — Confirm</span>
+                <span class="step-icon">✅</span>
+                <h3>We verify & assign</h3>
+                <p>Our operations team confirms your payment, assigns a handler, and issues your unique Tracking ID.</p>
+            </div>
+            <div class="process-step">
+                <span class="step-index">04 — Track</span>
+                <span class="step-icon">📡</span>
+                <h3>Follow every move</h3>
+                <p>Track your shipment in real time — current location, transit status, and estimated arrival, always
+                    updated.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services" style="padding-top:0;">
+        <div class="section-header">
+            <div class="eyebrow">
+                <div class="eyebrow-line"></div><span>Our services</span>
+            </div>
+            <h2 class="section-title">Every shipment, <em>covered</em></h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-card-icon">✈️</span>
+                <h3>International Air Freight</h3>
+                <p>Fast, reliable air cargo to 120+ countries. Time-critical shipments handled with full customs
+                    documentation and priority handling.</p>
+                <span class="service-card-tag">Express · Standard</span>
+            </div>
+            <div class="service-card">
+                <span class="service-card-icon">🚢</span>
+                <h3>Ocean Freight</h3>
+                <p>Full container loads (FCL) and less-than-container (LCL) sea freight to major ports worldwide.
+                    Cost-effective for large volumes.</p>
+                <span class="service-card-tag">FCL · LCL</span>
+            </div>
+            <div class="service-card">
+                <span class="service-card-icon">🚚</span>
+                <h3>Road & Domestic Courier</h3>
+                <p>Same-day and next-day delivery across West Africa. Dedicated vehicles for high-value, fragile, or
+                    time-sensitive cargo.</p>
+                <span class="service-card-tag">Same-day · Interstate</span>
+            </div>
+            <div class="service-card">
+                <span class="service-card-icon">📦</span>
+                <h3>E-commerce Fulfillment</h3>
+                <p>End-to-end fulfillment for online sellers — warehousing, pick & pack, and last-mile delivery at
+                    scale.</p>
+                <span class="service-card-tag">B2C · B2B</span>
+            </div>
+            <div class="service-card">
+                <span class="service-card-icon">❄️</span>
+                <h3>Cold Chain & Perishables</h3>
+                <p>Temperature-controlled logistics for pharmaceuticals, food products, and biological samples.
+                    Certified cold chain compliance.</p>
+                <span class="service-card-tag">2–8°C · Frozen</span>
+            </div>
+            <div class="service-card">
+                <span class="service-card-icon">🏢</span>
+                <h3>Corporate & Project Cargo</h3>
+                <p>Heavy lift, oversized cargo, and industrial equipment movement for construction, oil & gas, and
+                    manufacturing sectors.</p>
+                <span class="service-card-tag">Heavy lift · OOG</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- COVERAGE -->
+    <section class="coverage-section">
+        <div class="coverage-layout">
+            <div>
+                <div class="eyebrow">
+                    <div class="eyebrow-line"></div><span>Global coverage</span>
+                </div>
+                <h2 class="section-title" style="margin-top:16px;">We operate on <em>every continent</em></h2>
+                <ul class="coverage-regions">
+                    <li class="region-item">
+                        <div>
+                            <div class="region-name">Africa</div>
+                            <div class="region-countries">Nigeria · Ghana · Kenya · South Africa · Egypt</div>
+                        </div>
+                        <div class="region-count">54 countries</div>
+                    </li>
+                    <li class="region-item">
+                        <div>
+                            <div class="region-name">Europe</div>
+                            <div class="region-countries">UK · Germany · France · Netherlands · Italy</div>
+                        </div>
+                        <div class="region-count">44 countries</div>
+                    </li>
+                    <li class="region-item">
+                        <div>
+                            <div class="region-name">Middle East</div>
+                            <div class="region-countries">UAE · Saudi Arabia · Qatar · Kuwait</div>
+                        </div>
+                        <div class="region-count">14 countries</div>
+                    </li>
+                    <li class="region-item">
+                        <div>
+                            <div class="region-name">Asia Pacific</div>
+                            <div class="region-countries">China · Singapore · Japan · India · Australia</div>
+                        </div>
+                        <div class="region-count">30+ countries</div>
+                    </li>
+                    <li class="region-item">
+                        <div>
+                            <div class="region-name">Americas</div>
+                            <div class="region-countries">USA · Canada · Brazil · Mexico</div>
+                        </div>
+                        <div class="region-count">20+ countries</div>
+                    </li>
+                </ul>
+            </div>
+            <div class="coverage-right">
+                <p>Velocity Global operates a network of hubs, partner agents, and customs brokers across six
+                    continents. Whether you're shipping a document from Lagos to London or a full container from
+                    Singapore to São Paulo — we have the infrastructure in place.</p>
+                <p>Our operations center runs 24 hours a day, coordinating pickups, clearances, and handoffs to ensure
+                    your cargo moves without interruption.</p>
+                <a href="book.html" class="btn-gold" style="margin-top:12px;">Start a shipment →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>Ready to move your cargo<br><em>across borders?</em></h2>
+        <p>Book in minutes. Track in real time. Delivered with precision.</p>
+        <div class="cta-actions">
+            <a href="book.html" class="btn-gold">Book a shipment</a>
+            <a href="contact.html" class="btn-ghost">Talk to our team</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">
+                    <span class="logo-mark">Velocity<em>.</em></span>
+                    <span class="logo-tag">Global</span>
+                </div>
+                <p>International freight, courier, and logistics solutions. Connecting businesses and individuals across
+                    120+ countries since 2019.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Air freight</a></li>
+                    <li><a href="#">Ocean freight</a></li>
+                    <li><a href="#">Road courier</a></li>
+                    <li><a href="#">E-commerce</a></li>
+                    <li><a href="#">Cold chain</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Partners</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Tools</h4>
+                <ul>
+                    <li><a href="book.html">Book shipment</a></li>
+                    <li><a href="track.html">Track order</a></li>
+                    <li><a href="admin.html">Admin portal</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Velocity Global Logistics Ltd. All rights reserved.</p>
+            <p>Lagos · London · Dubai · Singapore · New York</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.querySelector('nav ul').classList.toggle('open');
+            // document.querySelector('.hamburger-icon').textContent = '✖';
+
+            if (document.querySelector('nav ul').classList.contains('open')) {
+                document.querySelector('.hamburger-icon').textContent = '✖';
+            } else {
+                document.querySelector('.hamburger-icon').textContent = '☰';
+            }
+        }
+    </script>
+</body>
+
+</html>

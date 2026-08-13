@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track Shipment — Velocity Global Logistics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --ink: #0D0F14;
+            --white: #FFFFFF;
+            --gold: #C8973A;
+            --gold-lt: #E2B96A;
+            --steel: #1E2330;
+            --slate: #4A5060;
+            --rule: rgba(255, 255, 255, 0.09);
+            --sans: 'DM Sans', sans-serif;
+            --serif: 'DM Serif Display', serif;
+            --mono: 'DM Mono', monospace;
+            --green-lt: #22c55e;
+            --blue: #60a5fa;
+            --error: #e85555;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--ink);
+            color: var(--white);
+            font-family: var(--sans);
+            min-height: 100vh;
+        }
+
+        /* NAV */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 56px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(13, 15, 20, 0.95);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .logo {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .logo-mark {
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            color: var(--white);
+        }
+
+        .logo-mark em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .logo-tag {
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            color: var(--slate);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--slate);
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-cta {
+            background: var(--gold) !important;
+            color: var(--ink) !important;
+            padding: 9px 20px;
+            border-radius: 4px;
+            font-weight: 600 !important;
+        }
+
+        /* HERO STRIP */
+        .hero-strip {
+            background: var(--steel);
+            border-bottom: 1px solid var(--rule);
+            padding: 64px 56px 0;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .eyebrow-line {
+            width: 24px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .eyebrow span {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .hero-strip h1 {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .hero-strip h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-strip p {
+            color: var(--slate);
+            font-size: 0.9rem;
+            margin-bottom: 36px;
+        }
+
+        /* SEARCH BAR */
+        .search-wrap {
+            display: flex;
+            gap: 0;
+            max-width: 600px;
+            border: 1px solid var(--rule);
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--ink);
+            margin-bottom: -1px;
+        }
+
+        .search-wrap input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-family: var(--mono);
+            font-size: 1rem;
+            padding: 16px 20px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            outline: none;
+        }
+
+        .search-wrap input::placeholder {
+            text-transform: none;
+            letter-spacing: normal;
+            color: var(--slate);
+            font-size: 0.85rem;
+        }
+
+        .search-btn {
+            background: var(--gold);
+            color: var(--ink);
+            border: none;
+            padding: 16px 32px;
+            font-family: var(--sans);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+            letter-spacing: 0.02em;
+        }
+
+        .search-btn:hover {
+            background: var(--gold-lt);
+        }
+
+        .search-btn:disabled {
+            background: var(--slate);
+            cursor: not-allowed;
+        }
+
+        /* PAGE BODY */
+        .page-body {
+            padding: 56px 56px 100px;
+            max-width: 1000px;
+        }
+
+        /* STATES */
+        .state-box {
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 64px 40px;
+            text-align: center;
+            max-width: 480px;
+        }
+
+        .state-icon {
+            font-size: 2.4rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .state-title {
+            font-family: var(--serif);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .state-sub {
+            font-size: 0.85rem;
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        .state-box.error {
+            border-color: rgba(232, 85, 85, 0.3);
+            background: rgba(232, 85, 85, 0.03);
+        }
+
+        .state-box.error .state-title {
+            color: var(--error);
+        }
+
+        /* RESULT */
+        .result {
+            display: none;
+        }
+
+        /* STATUS HEADER */
+        .status-header {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 24px;
+            align-items: start;
+            background: var(--steel);
+            border: 1px solid var(--rule);
+            border-radius: 12px;
+            padding: 32px 36px;
+            margin-bottom: 20px;
+        }
+
+        .status-tid-label {
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--slate);
+            margin-bottom: 8px;
+        }
+
+        .status-tid {
+            font-family: var(--mono);
+            font-size: 1.6rem;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .status-route {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .status-city {
+            font-family: var(--serif);
+            font-size: 1.05rem;
+        }
+
+        .status-arrow {
+            color: var(--slate);
+            font-size: 0.85rem;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+        }
+
+        .badge-pending {
+            background: rgba(232, 80, 10, 0.12);
+            color: #E8500A;
+            border: 1px solid rgba(232, 80, 10, 0.3);
+        }
+
+        .badge-pending .badge-dot {
+            background: #E8500A;
+            animation: pulse 2s infinite;
+        }
+
+        .badge-confirmed {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--green-lt);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .badge-confirmed .badge-dot {
+            background: var(--green-lt);
+        }
+
+        .badge-transit {
+            background: rgba(96, 165, 250, 0.1);
+            color: var(--blue);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+        }
+
+        .badge-transit .badge-dot {
+            background: var(--blue);
+            animation: pulse 2s infinite;
+        }
+
+        .badge-delivered {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--green-lt);
+            border: 1px solid rgba(34, 197, 94, 0.4);
+        }
+
+        .badge-delivered .badge-dot {
+            background: var(--green-lt);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* CARDS GRID */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .card {
+            background: var(--steel);
+            border: 1px solid var(--rule);
+            border-radius: 10px;
+            padding: 28px;
+        }
+
+        .card-title {
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .detail-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .detail-item {}
+
+        .detail-key {
+            font-size: 0.72rem;
+            color: var(--slate);
+            margin-bottom: 3px;
+            letter-spacing: 0.04em;
+        }
+
+        .detail-value {
+            font-size: 0.9rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* LIVE STATUS CARD */
+        .live-card {
+            background: var(--steel);
+            border: 1px solid var(--rule);
+            border-radius: 10px;
+            padding: 28px;
+            margin-bottom: 16px;
+        }
+
+        .live-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .live-item {}
+
+        .live-key {
+            font-size: 0.72rem;
+            color: var(--slate);
+            margin-bottom: 6px;
+            letter-spacing: 0.04em;
+        }
+
+        .live-value {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .live-value.highlight {
+            color: var(--gold);
+        }
+
+        .live-value.green {
+            color: var(--green-lt);
+        }
+
+        /* TIMELINE */
+        .timeline-card {
+            background: var(--steel);
+            border: 1px solid var(--rule);
+            border-radius: 10px;
+            padding: 28px;
+        }
+
+        .timeline {
+            padding: 8px 0 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 18px;
+            padding-bottom: 28px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .tl-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .tl-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--slate);
+            flex-shrink: 0;
+            margin-top: 3px;
+            transition: background 0.2s;
+        }
+
+        .tl-dot.active {
+            background: var(--gold);
+            box-shadow: 0 0 0 4px rgba(200, 151, 58, 0.18);
+        }
+
+        .tl-dot.done {
+            background: var(--green-lt);
+        }
+
+        .tl-line {
+            width: 1px;
+            flex: 1;
+            background: var(--rule);
+            margin-top: 6px;
+            min-height: 20px;
+        }
+
+        .timeline-item:last-child .tl-line {
+            display: none;
+        }
+
+        .tl-content {
+            padding-bottom: 4px;
+            flex: 1;
+        }
+
+        .tl-status {
+            font-family: var(--serif);
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .tl-note {
+            font-size: 0.8rem;
+            color: var(--slate);
+            margin-bottom: 4px;
+            line-height: 1.5;
+        }
+
+        .tl-time {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.25);
+            letter-spacing: 0.06em;
+        }
+
+        /* BOOK ANOTHER */
+        .book-another {
+            margin-top: 32px;
+            padding: 28px 32px;
+            background: rgba(200, 151, 58, 0.06);
+            border: 1px solid rgba(200, 151, 58, 0.2);
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .book-another p {
+            font-size: 0.875rem;
+            color: var(--slate);
+        }
+
+        .book-another strong {
+            color: var(--white);
+            display: block;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--ink);
+            padding: 12px 28px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            white-space: nowrap;
+            transition: background 0.2s;
+            display: inline-block;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-lt);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 18px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-strip {
+                padding: 48px 20px 0;
+            }
+
+            .search-wrap {
+                flex-direction: column;
+                border-radius: 8px;
+            }
+
+            .search-wrap input {
+                padding: 14px 16px;
+                font-size: 0.9rem;
+            }
+
+            .search-btn {
+                padding: 14px;
+                border-radius: 0;
+            }
+
+            .page-body {
+                padding: 32px 20px 64px;
+            }
+
+            .status-header {
+                grid-template-columns: 1fr;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .live-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+
+            .card,
+            .live-card,
+            .timeline-card {
+                padding: 20px;
+            }
+
+            .book-another {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <span class="logo-mark">Velocity<em>.</em></span>
+            <span class="logo-tag">Global</span>
+        </a>
+        <div class="nav-links">
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="book.html" class="nav-cta">Book shipment</a>
+        </div>
+    </nav>
+
+    <!-- HERO STRIP + SEARCH -->
+    <div class="hero-strip">
+        <div class="eyebrow">
+            <div class="eyebrow-line"></div>
+            <span>Shipment tracking</span>
+        </div>
+        <h1>Track your <em>shipment</em></h1>
+        <p>Enter your Tracking ID to see real-time status, current location, and estimated arrival.</p>
+        <div class="search-wrap">
+            <input type="text" id="trackingInput" placeholder="Enter tracking ID  e.g. VGL-AB3X7Y2K" maxlength="12" />
+            <button class="search-btn" id="searchBtn" onclick="trackOrder()">Track →</button>
+        </div>
+    </div>
+
+    <div class="page-body">
+
+        <!-- EMPTY STATE -->
+        <div class="state-box" id="emptyState">
+            <span class="state-icon">📡</span>
+            <div class="state-title">Enter your Tracking ID</div>
+            <p class="state-sub">Your Tracking ID was issued when you completed your booking. It starts with VGL-
+                followed by 8 characters.</p>
+        </div>
+
+        <!-- ERROR STATE -->
+        <div class="state-box error" id="errorState" style="display:none;">
+            <span class="state-icon">🔍</span>
+            <div class="state-title">Shipment not found</div>
+            <p class="state-sub">No shipment matched that Tracking ID. Double-check the ID from your booking
+                confirmation and try again.</p>
+        </div>
+
+        <!-- RESULT -->
+        <div class="result" id="result">
+
+            <!-- STATUS HEADER -->
+            <div class="status-header">
+                <div>
+                    <div class="status-tid-label">Tracking ID</div>
+                    <div class="status-tid" id="resultId">—</div>
+                    <div class="status-route">
+                        <span class="status-city" id="routeFrom">—</span>
+                        <span class="status-arrow">→</span>
+                        <span class="status-city" id="routeTo">—</span>
+                    </div>
+                </div>
+                <div id="statusBadge"></div>
+            </div>
+
+            <!-- LIVE STATUS -->
+            <div class="live-card">
+                <div class="card-title">Live status</div>
+                <div class="live-grid">
+                    <div class="live-item">
+                        <div class="live-key">📍 Current location</div>
+                        <div class="live-value highlight" id="liveLocation">—</div>
+                    </div>
+                    <div class="live-item">
+                        <div class="live-key">⏱ Estimated arrival</div>
+                        <div class="live-value" id="liveETA">—</div>
+                    </div>
+                    <div class="live-item">
+                        <div class="live-key">🚚 Assigned handler</div>
+                        <div class="live-value" id="liveRider">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DETAILS -->
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">Sender</div>
+                    <div class="detail-list">
+                        <div class="detail-item">
+                            <div class="detail-key">Name</div>
+                            <div class="detail-value" id="detailSender">—</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-key">Phone</div>
+                            <div class="detail-value" id="detailSenderPhone">—</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-key">Pickup address</div>
+                            <div class="detail-value" id="detailFrom">—</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Recipient</div>
+                    <div class="detail-list">
+                        <div class="detail-item">
+                            <div class="detail-key">Name</div>
+                            <div class="detail-value" id="detailRecipient">—</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-key">Phone</div>
+                            <div class="detail-value" id="detailRecipientPhone">—</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-key">Delivery address</div>
+                            <div class="detail-value" id="detailTo">—</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Package</div>
+                    <div class="detail-list">
+                        <div class="detail-item">
+                            <div class="detail-key">Type</div>
+                            <div class="detail-value" id="detailPackage">—</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-key">Shipping tier</div>
+                            <div class="detail-value" id="detailTier">—</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-key">Notes</div>
+                            <div class="detail-value" id="detailNotes">—</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Booking</div>
+                    <div class="detail-list">
+                        <div class="detail-item">
+                            <div class="detail-key">Amount paid</div>
+                            <div class="detail-value" id="detailAmount">—</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-key">Booked on</div>
+                            <div class="detail-value" id="detailDate">—</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-key">Payment status</div>
+                            <div class="detail-value" id="detailPayment">—</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TIMELINE -->
+            <div class="timeline-card">
+                <div class="card-title">Tracking history</div>
+                <div class="timeline" id="timeline"></div>
+            </div>
+
+            <!-- BOOK ANOTHER -->
+            <div class="book-another">
+                <div>
+                    <strong>Need to ship something else?</strong>
+                    <p>Book a new shipment in under 3 minutes. We deliver to 120+ countries.</p>
+                </div>
+                <a href="book.html" class="btn-gold">Book a shipment →</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const SUPABASE_URL = 'https://eyaogypanruvkojkpswl.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV5YW9neXBhbnJ1dmtvamtwc3dsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MjIxNjksImV4cCI6MjA5NzI5ODE2OX0.se1m8JUaM_2rt8ZCzqAJMCNvnRyZlwK5Ty3mzTygH60';
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            if (id) {
+                document.getElementById('trackingInput').value = id.toUpperCase();
+                trackOrder();
+            }
+        });
+
+        async function trackOrder() {
+            const input = document.getElementById('trackingInput').value.trim().toUpperCase();
+            const btn = document.getElementById('searchBtn');
+
+            document.getElementById('emptyState').style.display = 'none';
+            document.getElementById('errorState').style.display = 'none';
+            document.getElementById('result').style.display = 'none';
+
+            if (!input) {
+                document.getElementById('emptyState').style.display = 'block';
+                return;
+            }
+
+            btn.textContent = 'Searching...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch(
+                    `${SUPABASE_URL}/rest/v1/bookings?id=eq.${encodeURIComponent(input)}&limit=1`,
+                    { headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` } }
+                );
+                const data = await res.json();
+                if (!data.length) {
+                    document.getElementById('errorState').style.display = 'block';
+                } else {
+                    renderResult(data[0]);
+                }
+            } catch (err) {
+                document.getElementById('errorState').style.display = 'block';
+            } finally {
+                btn.textContent = 'Track →';
+                btn.disabled = false;
+            }
+        }
+
+        function renderResult(b) {
+            // Status badge
+            const badge = document.getElementById('statusBadge');
+            let badgeClass = 'badge-pending', badgeLabel = 'Payment Pending';
+            if (b.payment_status === 'pending') { badgeClass = 'badge-pending'; badgeLabel = 'Awaiting Payment'; }
+            else if (b.status === 'Delivered') { badgeClass = 'badge-delivered'; badgeLabel = 'Delivered'; }
+            else if (['In Transit', 'Out for Delivery', 'Picked Up'].includes(b.status)) { badgeClass = 'badge-transit'; badgeLabel = b.status; }
+            else { badgeClass = 'badge-confirmed'; badgeLabel = b.status || 'Confirmed'; }
+
+            badge.innerHTML = `<div class="status-badge ${badgeClass}"><div class="badge-dot"></div>${badgeLabel}</div>`;
+
+            // IDs & route
+            document.getElementById('resultId').textContent = b.id;
+            document.getElementById('routeFrom').textContent = b.pickup_address?.split(',').slice(-2).join(',').trim() || '—';
+            document.getElementById('routeTo').textContent = b.delivery_address?.split(',').slice(-2).join(',').trim() || '—';
+
+            // Live status
+            document.getElementById('liveLocation').textContent = b.current_location || 'Awaiting confirmation';
+            document.getElementById('liveETA').textContent = b.eta || 'To be updated';
+            document.getElementById('liveRider').textContent = b.rider || 'Not yet assigned';
+
+            // Details
+            document.getElementById('detailSender').textContent = b.sender_name;
+            document.getElementById('detailSenderPhone').textContent = b.sender_phone;
+            document.getElementById('detailFrom').textContent = b.pickup_address;
+            document.getElementById('detailRecipient').textContent = b.recipient_name;
+            document.getElementById('detailRecipientPhone').textContent = b.recipient_phone;
+            document.getElementById('detailTo').textContent = b.delivery_address;
+            document.getElementById('detailPackage').textContent = b.package_type;
+            document.getElementById('detailTier').textContent = b.delivery_type;
+            document.getElementById('detailNotes').textContent = b.notes || 'None';
+            document.getElementById('detailAmount').textContent = `₦${b.amount.toLocaleString()}`;
+            document.getElementById('detailDate').textContent = formatDate(b.created_at);
+            document.getElementById('detailPayment').textContent = b.payment_status === 'pending' ? '⏳ Pending verification' : '✅ Verified';
+
+            // Timeline
+            const timeline = document.getElementById('timeline');
+            timeline.innerHTML = '';
+            const history = [...(b.tracking_history || [])].reverse();
+            history.forEach((entry, i) => {
+                const isLatest = i === 0;
+                const div = document.createElement('div');
+                div.className = 'timeline-item';
+                div.innerHTML = `
+          <div class="tl-left">
+            <div class="tl-dot ${isLatest ? 'active' : 'done'}"></div>
+            <div class="tl-line"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-status">${entry.status}</div>
+            <div class="tl-note">${entry.note || ''}</div>
+            <div class="tl-time">${formatDate(entry.time)}</div>
+          </div>
+        `;
+                timeline.appendChild(div);
+            });
+
+            document.getElementById('result').style.display = 'block';
+        }
+
+        function formatDate(iso) {
+            return new Date(iso).toLocaleDateString('en-GB', {
+                day: 'numeric', month: 'short', year: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
+        }
+    </script>
+
+</body>
+
+</html>
